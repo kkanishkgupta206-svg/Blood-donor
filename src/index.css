@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --crimson: #B3202F;
+    --crimson-hover: #961924;
+    --crimson-subtle: #FDECEE;
+    --coral: #FF6B6B;
+    --soft-rose: #FDECEE;
+    --deep-navy: #1B2340;
+    --fresh-teal: #1FA89A;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-serif-heading {
+    font-family: 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Subtle gentle pulse for main CTA buttons */
+@keyframes bdf-gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 14px 0 rgba(179, 32, 47, 0.35);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 8px 24px 0 rgba(255, 107, 107, 0.55);
+  }
+}
+
+.animate-pulse-cta {
+  animation: bdf-gentle-pulse 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-cta {
+    animation: none;
+  }
+  .bdf-card-lift, .bdf-card-lift:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-float-gentle {
+    animation: none !important;
+  }
+}
+
+/* 3D tilt & smooth lift on cards */
+.bdf-card-lift {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  will-change: transform, box-shadow;
+}
+
+.bdf-card-lift:hover {
+  transform: translateY(-4px) perspective(800px) rotateX(1deg);
+  box-shadow: 0 16px 30px -10px rgba(179, 32, 47, 0.12), 0 6px 16px -6px rgba(0, 0, 0, 0.06);
+}
+
+.dark .bdf-card-lift:hover {
+  box-shadow: 0 16px 30px -10px rgba(255, 107, 107, 0.12), 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* Floating animation for illustrations & empty states */
+@keyframes bdf-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-gentle {
+  animation: bdf-float 4.5s ease-in-out infinite;
+}
+
+/* Ambient gradient blob animation for backgrounds */
+@keyframes bdf-blob {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -25px) scale(1.08);
+  }
+  66% {
+    transform: translate(-25px, 20px) scale(0.94);
+  }
+}
+
+.animate-blob-slow {
+  animation: bdf-blob 12s ease-in-out infinite;
+}
+
+.animate-blob-slow-delay {
+  animation: bdf-blob 14s ease-in-out 3s infinite;
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+  z-index: 10;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 0.85rem;
+  box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.15);
+}
+

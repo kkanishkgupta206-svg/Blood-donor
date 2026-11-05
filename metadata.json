@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Blood Donor Finder",
+  "description": "Connecting patients in need of urgent blood with compatible community donors across Punjab. Supporting SDG 3: Good Health and Well-being.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
